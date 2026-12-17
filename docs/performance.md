@@ -1,3 +1,8 @@
+| Sida | LCP | CLS | JavaScript | Bilder | Totalt |
+|---|---|---|---|---|---|
+| Startsidan | 8,9 s | 0,13 | 1256 kB | 5259 kB | 6545 kB |
+| En guide | 14,1 s | 0 | 1244 kB | 1099 kB | 2349 kB |
+| En tur | 10,1 s | 0 | 1419 kB | 0 kB | 1430 kB |
 # Prestanda
 
 *Skrivs i M10. Siffrorna kommer ur `npm run perf`: Lighthouse mot den körande appen, som en mobil på långsamt 4G. En mätning per rad, avrundad. Ni ska kunna säga vad ni ändrade, vilken siffra det flyttade och hur mycket – inte mäta samma sak fem gånger.*
