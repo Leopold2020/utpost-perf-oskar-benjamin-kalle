@@ -11,6 +11,14 @@ server {
   root /usr/share/nginx/html;
   server_tokens off;   # M8: nginx skriver inte ut sin version i svaren (A02)
 
+  # M10: komprimera textbaserade svar (JS, CSS, JSON/GraphQL, SVG) över nätet.
+  gzip on;
+  gzip_comp_level 6;
+  gzip_min_length 256;
+  gzip_vary on;
+  gzip_proxied any;
+  gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
   # Vue Router sköter adresserna i browsern. /guider/kebnekaise finns inte som fil –
   # hittas ingen fil skickas index.html, och routern tar det därifrån.
   location / {
