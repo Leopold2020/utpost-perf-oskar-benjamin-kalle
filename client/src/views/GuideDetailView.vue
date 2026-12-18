@@ -50,7 +50,10 @@ const { data, fetching, error } = useQuery({ query: GuideDocument, variables })
     <img
       v-if="data.guide.heroImage"
       class="hero-img"
-      :src="`/bilder/${data.guide.heroImage}`"
+      :src="`/bilder/${data.guide.heroImage.replace(/\.jpg$/, '.webp')}`"
+      width="800"
+      height="533"
+      fetchpriority="high"
       alt=""
     />
     <h1>{{ data.guide.title }}</h1>
@@ -76,6 +79,7 @@ const { data, fetching, error } = useQuery({ query: GuideDocument, variables })
 }
 .hero-img {
   width: 100%;
+  height: auto;
   border-radius: 6px;
   margin-bottom: 12px;
 }

@@ -7,7 +7,15 @@ defineProps<{ guide: Guide }>()
 
 <template>
   <article class="card">
-    <img v-if="guide.hero_image" :src="`/bilder/${guide.hero_image}`" alt="" />
+    <img
+      v-if="guide.hero_image"
+      :src="`/bilder/${guide.hero_image.replace(/\.jpg$/, '-sm.webp')}`"
+      width="400"
+      height="267"
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
     <h3>
       <RouterLink :to="`/guider/${guide.slug}`">{{ guide.title }}</RouterLink>
     </h3>
@@ -25,6 +33,7 @@ defineProps<{ guide: Guide }>()
 }
 .card img {
   width: 100%;
+  height: auto;
   border-radius: 4px;
 }
 .muted {

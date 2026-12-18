@@ -32,8 +32,6 @@ const HomeDocument = graphql(/* GraphQL */ `
       region
       difficulty
       lengthKm
-      bodyHtml
-      heroImage
     }
     popularGuides(limit: 6) {
       slug
@@ -94,7 +92,15 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
     <h2>Populärast just nu</h2>
     <ul class="cards">
       <li v-for="g in data.popularGuides" :key="g.slug">
-        <img v-if="g.heroImage" :src="`/bilder/${g.heroImage}`" alt="" />
+        <img
+          v-if="g.heroImage"
+          :src="`/bilder/${g.heroImage.replace(/\.jpg$/, '-sm.webp')}`"
+          width="400"
+          height="267"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
         <RouterLink :to="`/guider/${g.slug}`">{{ g.title }}</RouterLink>
         <span class="muted"> {{ g.region }}</span>
       </li>
@@ -139,6 +145,7 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
 }
 .cards img {
   width: 100%;
+  height: auto;
   border-radius: 4px;
   display: block;
 }
