@@ -32,8 +32,6 @@ const HomeDocument = graphql(/* GraphQL */ `
       region
       difficulty
       lengthKm
-      bodyHtml
-      heroImage
     }
     popularGuides(limit: 6) {
       slug
